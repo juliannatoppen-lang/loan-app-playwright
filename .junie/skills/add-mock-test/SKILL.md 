@@ -1,0 +1,19 @@
+---
+name: add-mock-test
+description: Instructions for adding Playwright tests with network request mocking (page.route) in the loan-app project.
+---
+
+# Skill: Add Playwright Mock Test
+
+## 1. Inspect Project
+- Check `playwright.config.ts`, `pages/SmallLoanPage.ts`, and `tests/small-loan.spec.ts`.
+- Reuse existing `data-testid` locators and page methods.
+
+## 2. Create Mock Test
+1. Register `await page.route('**/api/loan-calc*', ...)` **before** `loan.open()`.
+2. Create `const res = page.waitForResponse('**/api/loan-calc*')` before navigation, then `await res` after.
+3. Fulfill mock scenarios:
+   - 500 empty: `route.fulfill({ status: 500 })`
+   - 200 empty: `route.fulfill({ status: 200, body: '' })`
+   - 200 wrong key: `route.fulfill({ status: 200, json: { wrongKey: 99 } })`
+4. Assert UI state on `loan.payment` and verify with `npx playwright test`.
