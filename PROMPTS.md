@@ -12,3 +12,8 @@
 
 ## Промпт 3: Оптимизация кода и документация
 Упрости код классов Page Object Model и тестов, сделав их компактными и читаемыми, а также составь инструкцию README.md по установке зависимостей и запуску тестов.
+## Prompt 4: AI Skill
+> Create `SKILL.md` for adding Playwright mock tests: inspect existing Page Objects, use `page.route` and `waitForResponse` before navigation, and assert UI behavior.
+
+## Prompt 5: Mock Tests
+> Apply `add-mock-test` skill to test `**/api/loan-calc*` with status 500 empty body, status 200 empty body, and status 200 wrong JSON key.
